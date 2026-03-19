@@ -1,0 +1,27 @@
+# Core
+pypsa>=0.28
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+geopandas>=0.14
+shapely>=2.0
+matplotlib>=3.7
+seaborn>=0.13
+folium>=0.15
+highspy>=1.7
+pyyaml>=6.0
+click>=8.1
+tqdm>=4.66
+requests>=2.31
+
+# RL extension
+gymnasium>=0.29
+torch>=2.1
+stable-baselines3>=2.2
+d3rlpy>=2.3
+tensorboard>=2.15
+
+# Dev
+pytest>=7.4
+pytest-cov>=4.1
+ruff>=0.3

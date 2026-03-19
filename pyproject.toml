@@ -1,0 +1,85 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nifva"
+version = "0.1.0"
+description = "Nodal Industrial Flexibility Valuation Algorithm – couples nodal production cost models with facility-level flexibility characterisation and safe offline RL dispatch."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "NIFVA Contributors"},
+]
+keywords = [
+    "energy",
+    "power-systems",
+    "demand-response",
+    "industrial-flexibility",
+    "pypsa",
+    "reinforcement-learning",
+    "LMP",
+    "MILP",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+
+dependencies = [
+    "pypsa>=0.28",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "geopandas>=0.14",
+    "shapely>=2.0",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+    "folium>=0.15",
+    "highspy>=1.7",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "tqdm>=4.66",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+rl = [
+    "gymnasium>=0.29",
+    "torch>=2.1",
+    "stable-baselines3>=2.2",
+    "d3rlpy>=2.3",
+    "tensorboard>=2.15",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+    "ruff>=0.3",
+    "pre-commit>=3.6",
+]
+all = ["nifva[rl,dev]"]
+
+[project.scripts]
+nifva = "nifva.cli:main"
+
+[project.urls]
+Repository = "https://github.com/nifva/nifva"
+Documentation = "https://github.com/nifva/nifva#readme"
+
+[tool.setuptools.packages.find]
+include = ["nifva*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
